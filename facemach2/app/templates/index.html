@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>FstMach</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 40px;
+        }
+
+        .batalha {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .pessoa {
+            background: #222;
+            border-radius: 15px;
+            padding: 20px;
+            width: 250px;
+            cursor: pointer;
+        }
+
+        .pessoa:hover {
+            background: #333;
+        }
+
+        .pessoa img {
+            width: 220px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .pessoa button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .vs {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        a {
+            color: white;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Quem é melhor?</h1>
+
+    <div class="batalha">
+
+        <form action="{{ url_for('main.votar') }}" method="POST">
+
+            <input
+                type="hidden"
+                name="vencedor"
+                value="{{ pessoa1.id }}"
+            >
+
+            <input
+                type="hidden"
+                name="perdedor"
+                value="{{ pessoa2.id }}"
+            >
+
+            <button class="pessoa" type="submit">
+
+                <img
+                    src="{{ url_for('static', filename='img/' + pessoa1.photo) }}"
+                >
+
+                <h2>{{ pessoa1.username }}</h2>
+
+                <p>{{ pessoa1.rating }} pontos</p>
+
+            </button>
+
+        </form>
+
+
+        <div class="vs">
+            VS
+        </div>
+
+
+        <form action="{{ url_for('main.votar') }}" method="POST">
+
+            <input
+                type="hidden"
+                name="vencedor"
+                value="{{ pessoa2.id }}"
+            >
+
+            <input
+                type="hidden"
+                name="perdedor"
+                value="{{ pessoa1.id }}"
+            >
+
+            <button class="pessoa" type="submit">
+
+                <img
+                    src="{{ url_for('static', filename='img/' + pessoa2.photo) }}"
+                >
+
+                <h2>{{ pessoa2.username }}</h2>
+
+                <p>{{ pessoa2.rating }} pontos</p>
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <br><br>
+
+    <a href="{{ url_for('main.ranking') }}">
+        Ver ranking
+    </a>
+
+</body>
+
+</html>
